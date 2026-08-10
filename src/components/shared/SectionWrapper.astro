@@ -1,0 +1,43 @@
+---
+interface Props {
+  id?: string;
+  light?: boolean;
+  class?: string;
+}
+
+const { id, light = false, class: className = '' } = Astro.props;
+---
+
+<section 
+  id={id} 
+  class={`section-wrapper ${light ? 'light-section' : ''} ${className}`}
+>
+  <div class="section-container">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section-wrapper {
+    background-color: var(--color-bg);
+    color: var(--color-text-inv);
+    padding-top: var(--section-py);
+    padding-bottom: var(--section-py);
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    width: 100%;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  
+  .section-wrapper.light-section {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .section-container {
+    max-width: var(--container-max);
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+  }
+</style>

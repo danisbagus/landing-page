@@ -1,0 +1,22 @@
+---
+interface Props {
+  class?: string;
+  style?: string;
+}
+
+const { class: className = '', style = '' } = Astro.props;
+---
+
+<div class={`card ${className}`} style={style}>
+  <slot />
+</div>
+
+<style>
+  .card {
+    background-color: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    transition: border-color 0.2s ease-in-out, transform 0.2s ease-in-out;
+  }
+</style>

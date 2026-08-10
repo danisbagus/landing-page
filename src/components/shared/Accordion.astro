@@ -1,0 +1,64 @@
+---
+interface AccordionItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  items: AccordionItem[];
+  class?: string;
+}
+
+const { items, class: className = '' } = Astro.props;
+---
+
+<div class={`accordion-container ${className}`}>
+  {items.map((item) => (
+    <details class="item">
+      <summary class="question-row font-heading font-semibold text-lg cursor-pointer select-none">
+        <span>{item.question}</span>
+        <span class="icon">+</span>
+      </summary>
+      <div class="answer-row text-sm mt-3 pt-1 font-body">
+        {item.answer}
+      </div>
+    </details>
+  ))}
+</div>
+
+<style>
+  .accordion-container {
+    width: 100%;
+  }
+  .item {
+    border-bottom: 1px solid var(--color-border);
+    padding: 1.25rem 0;
+  }
+  .question-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: inherit;
+    list-style: none; /* remove default arrow */
+  }
+  .question-row::-webkit-details-marker {
+    display: none; /* remove Safari arrow */
+  }
+  .question-row:hover {
+    color: var(--color-accent);
+  }
+  .icon {
+    font-size: 1.5rem;
+    font-weight: 300;
+    transition: transform 0.2s ease;
+    color: var(--color-accent);
+  }
+  .item[open] .icon {
+    transform: rotate(45deg);
+  }
+  .answer-row {
+    color: inherit;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+</style>

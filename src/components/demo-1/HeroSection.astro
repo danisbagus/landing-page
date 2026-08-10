@@ -1,0 +1,274 @@
+---
+import Button from "../shared/Button.astro";
+---
+
+<section
+  id="hero"
+  class="hero-wrapper relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden"
+>
+  <!-- Background Image with Overlay -->
+  <div
+    class="absolute inset-0 bg-cover bg-center z-0"
+    style="background-image: url('/images/demo-1/hero-bg.png');"
+  >
+    <div class="absolute inset-0 bg-shadow-overlay"></div>
+  </div>
+
+  <div class="max-w-container mx-auto px-6 relative z-10 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      <!-- Left Column: Copy & Stats -->
+      <div class="lg:col-span-7 flex flex-col items-start text-left">
+        <!-- Status Tag Badge -->
+        <div
+          class="tag-badge flex items-center gap-2 px-3 py-1.5 border mb-6 bg-black/40 backdrop-blur-sm"
+        >
+          <span class="w-1.5 h-1.5 bg-[#2FA8E0] block"></span>
+          <span
+            class="font-mono text-[10px] tracking-wider uppercase text-white/95"
+            >Sistem Siap Operasi</span
+          >
+        </div>
+
+        <!-- Headline -->
+        <h1
+          class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-tight mb-6"
+        >
+          Solusi Cold Storage yang <span class="text-[#2FA8E0]">Presisi</span>,
+          dari Desain hingga Instalasi
+        </h1>
+
+        <!-- Subheadline Paragraph -->
+        <p
+          class="font-body text-base sm:text-lg text-white/80 max-w-xl mb-10 leading-relaxed"
+        >
+          Kami merancang dan memasang sistem cold storage yang andal untuk
+          gudang, pabrik, dan bisnis F&B — dengan standar teknis yang terjamin
+          dan garansi purna jual.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 mb-16 w-full sm:w-auto">
+          <Button
+            href="#cta"
+            variant="primary"
+            class="!py-3.5 !px-6 text-sm font-semibold"
+          >
+            <!-- Consult/User Chat Icon -->
+            <svg class="w-4 h-4 fill-current mr-1" viewBox="0 0 20 20">
+              <path
+                fill-rule="evenodd"
+                d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z"
+                clip-rule="evenodd"></path>
+            </svg>
+            <span>Konsultasi Proyek Anda</span>
+          </Button>
+
+          <Button
+            href="#portfolio"
+            variant="secondary"
+            class="!py-3.5 !px-6 text-sm font-semibold"
+          >
+            <!-- View Eye Icon -->
+            <svg
+              class="w-4 h-4 fill-none stroke-current stroke-2 mr-1"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+              ></path>
+            </svg>
+            <span>Lihat Portofolio</span>
+          </Button>
+        </div>
+
+        <!-- Metrics Grid -->
+        <div
+          class="grid grid-cols-3 gap-4 sm:gap-8 pt-8 border-t border-white/10 w-full max-w-lg"
+        >
+          <div>
+            <div
+              class="font-heading font-extrabold text-3xl sm:text-4xl text-white"
+            >
+              150+
+            </div>
+            <div
+              class="font-mono text-[9px] sm:text-[10px] tracking-wider uppercase text-white/50 mt-1"
+            >
+              Proyek Selesai
+            </div>
+          </div>
+          <div>
+            <div
+              class="font-heading font-extrabold text-3xl sm:text-4xl text-white"
+            >
+              10+
+            </div>
+            <div
+              class="font-mono text-[9px] sm:text-[10px] tracking-wider uppercase text-white/50 mt-1"
+            >
+              Tahun Pengalaman
+            </div>
+          </div>
+          <div>
+            <div
+              class="font-heading font-extrabold text-3xl sm:text-4xl text-white"
+            >
+              ISO
+            </div>
+            <div
+              class="font-mono text-[9px] sm:text-[10px] tracking-wider uppercase text-white/50 mt-1"
+            >
+              9001:2015 Certified
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Live Telemetry telemetry-widget -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-end w-full">
+        <div
+          class="sys-monitor-panel border border-white/10 bg-black/55 backdrop-blur-md px-6 py-6 font-mono w-full max-w-[380px] rounded-md shadow-2xl"
+        >
+          <div
+            class="flex justify-between items-center mb-4 pb-3 border-b border-white/10"
+          >
+            <span
+              class="text-xs text-white/50 tracking-wider font-semibold uppercase"
+              >sys_monitor_01</span
+            >
+            <div class="flex items-center gap-1.5">
+              <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"
+              ></span>
+            </div>
+          </div>
+
+          <!-- Continuous Temperature Line Chart -->
+          <div
+            class="relative w-full aspect-[2/1] border border-white/5 bg-black/45 overflow-hidden p-3 rounded mb-4"
+          >
+            <svg
+              class="w-full h-full"
+              viewBox="0 0 200 100"
+              preserveAspectRatio="none"
+            >
+              <!-- Grid Background Lines -->
+              <line
+                x1="0"
+                y1="20"
+                x2="200"
+                y2="20"
+                stroke="rgba(255,255,255,0.06)"
+                stroke-width="0.5"
+                stroke-dasharray="2 2"></line>
+              <line
+                x1="0"
+                y1="40"
+                x2="200"
+                y2="40"
+                stroke="rgba(255,255,255,0.06)"
+                stroke-width="0.5"
+                stroke-dasharray="2 2"></line>
+              <line
+                x1="0"
+                y1="60"
+                x2="200"
+                y2="60"
+                stroke="rgba(255,255,255,0.06)"
+                stroke-width="0.5"
+                stroke-dasharray="2 2"></line>
+              <line
+                x1="0"
+                y1="80"
+                x2="200"
+                y2="80"
+                stroke="rgba(255,255,255,0.06)"
+                stroke-width="0.5"
+                stroke-dasharray="2 2"></line>
+              <line
+                x1="40"
+                y1="0"
+                x2="40"
+                y2="100"
+                stroke="rgba(255,255,255,0.06)"
+                stroke-width="0.5"
+                stroke-dasharray="2 2"></line>
+              <line
+                x1="80"
+                y1="0"
+                x2="80"
+                y2="100"
+                stroke="rgba(255,255,255,0.06)"
+                stroke-width="0.5"
+                stroke-dasharray="2 2"></line>
+              <line
+                x1="120"
+                y1="0"
+                x2="120"
+                y2="100"
+                stroke="rgba(255,255,255,0.06)"
+                stroke-width="0.5"
+                stroke-dasharray="2 2"></line>
+              <line
+                x1="160"
+                y1="0"
+                x2="160"
+                y2="100"
+                stroke="rgba(255,255,255,0.06)"
+                stroke-width="0.5"
+                stroke-dasharray="2 2"></line>
+
+              <!-- Fluctuation temperature curve -->
+              <path
+                d="M 0 55 C 30 50, 50 65, 80 50 C 110 35, 130 60, 160 45 C 180 35, 190 48, 200 45"
+                fill="none"
+                stroke="#2FA8E0"
+                stroke-width="1.5"></path>
+              <!-- Pulse point on tracking current telemetry -->
+              <circle cx="200" cy="45" r="3" fill="#2FA8E0"></circle>
+            </svg>
+          </div>
+
+          <!-- Bottom Telemetry Stats -->
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-black/35 border border-white/5 p-3 rounded">
+              <div class="text-[9px] text-white/40 tracking-wider">
+                TEMP_SET
+              </div>
+              <div class="text-base text-white/90 font-bold mt-1">-20.0°C</div>
+            </div>
+            <div class="bg-black/35 border border-white/5 p-3 rounded">
+              <div class="text-[9px] text-white/40 tracking-wider">
+                TEMP_ACT
+              </div>
+              <div class="text-base text-[#2FA8E0] font-bold mt-1">-19.8°C</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-wrapper {
+    background-color: var(--color-bg);
+  }
+  .bg-shadow-overlay {
+    background: linear-gradient(
+      135deg,
+      rgba(11, 30, 51, 0.94) 0%,
+      rgba(11, 30, 51, 0.8) 50%,
+      rgba(11, 30, 51, 0.94) 100%
+    );
+  }
+  .tag-badge {
+    border-color: rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius);
+  }
+</style>

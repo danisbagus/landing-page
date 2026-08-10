@@ -1,0 +1,63 @@
+---
+import SectionWrapper from "../shared/SectionWrapper.astro";
+import TechSpecTable from "./TechSpecTable.astro";
+
+const technicalSpecifications = [
+  {
+    parameter: "Material Insulasi",
+    details:
+      "PU Panel (Polyurethane) Kepadatan Tinggi 42-45 kg/m³ atau PIR Panel dengan Sistem Cam-lock Presisi",
+  },
+  {
+    parameter: "Rentang Suhu Operasional",
+    details:
+      "-25°C hingga +5°C (Konfigurasi khusus Ultra-Low/Chiller menyesuaikan beban muat)",
+  },
+  {
+    parameter: "Sistem Kontrol & Telemetri",
+    details:
+      "Digital Thermostat Mikrokontroler dengan Fitur IoT Real-Time Temperature Monitoring",
+  },
+  {
+    parameter: "Kepatuhan Standar Industri",
+    details:
+      "Mendukung Standardisasi HACCP Keamanan Pangan, ISO 9001:2015, dan Regulasi SNI",
+  },
+  {
+    parameter: "Cakupan Garansi",
+    details: "1 Tahun Garansi Instalasi Penuh & 2 Tahun Kompresor Utama",
+  },
+];
+---
+
+<SectionWrapper id="specs">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+    <div class="lg:col-span-4">
+      <div
+        class="tag-accent uppercase tracking-widest font-mono text-xs mb-3 font-bold"
+      >
+        Spesifikasi Teknis
+      </div>
+      <h2
+        class="font-heading font-semibold text-3xl md:text-4xl text-white mb-6"
+      >
+        Standar Teknis yang Kami Terapkan
+      </h2>
+      <p class="font-body text-sm leading-relaxed text-white opacity-85">
+        Seluruh instalasi kami mengacu pada parameter industri berat, memastikan
+        durabilitas maksimal dalam kondisi ekstrim serta kepatuhan penuh
+        terhadap standar mutu logistik rantai dingin.
+      </p>
+    </div>
+
+    <div class="lg:col-span-8">
+      <TechSpecTable specs={technicalSpecifications} />
+    </div>
+  </div>
+</SectionWrapper>
+
+<style>
+  .tag-accent {
+    color: var(--color-accent);
+  }
+</style>

@@ -1,0 +1,35 @@
+---
+import Button from './Button.astro';
+
+interface CtaItem {
+  label: string;
+  href?: string;
+  variant?: 'primary' | 'secondary';
+  id?: string;
+}
+
+interface Props {
+  primary: CtaItem;
+  secondary?: CtaItem;
+  class?: string;
+}
+
+const { primary, secondary, class: className = '' } = Astro.props;
+---
+
+<div class={`cta-group flex flex-col sm:flex-row gap-4 items-center sm:items-start ${className}`}>
+  <Button 
+    label={primary.label} 
+    href={primary.href} 
+    variant={primary.variant || 'primary'} 
+    id={primary.id} 
+  />
+  {secondary && (
+    <Button 
+      label={secondary.label} 
+      href={secondary.href} 
+      variant={secondary.variant || 'secondary'} 
+      id={secondary.id} 
+    />
+  )}
+</div>

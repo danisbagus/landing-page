@@ -1,0 +1,35 @@
+:root {
+    /* Colors */
+    --color-bg: #0B1E33;
+    /* navy gelap */
+    --color-bg-alt: #3A4A5C;
+    /* steel gray */
+    --color-accent: #2FA8E0;
+    /* cold blue */
+    --color-accent-dim: #1B6E96;
+    /* hover state */
+    --color-surface: #F4F6F8;
+    /* off-white */
+    --color-text: #0F1B26;
+    /* text on light surface */
+    --color-text-inv: #F4F6F8;
+    /* text on dark bg */
+    --color-success: #3FA66D;
+    /* success status */
+    --color-border: #D8DEE4;
+    /* divider/border */
+
+    /* Typography */
+    --font-heading: 'Inter', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+
+    /* Shapes */
+    --radius: 4px;
+    --radius-md: 8px;
+
+    /* Spacing & Layout */
+    --section-py-desktop: 6rem;
+    --section-py-mobile: 3rem;
+    --container-max: 1200px;
+}

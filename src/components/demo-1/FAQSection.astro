@@ -1,0 +1,67 @@
+---
+import SectionWrapper from "../shared/SectionWrapper.astro";
+import Accordion from "../shared/Accordion.astro";
+
+const faqItems = [
+  {
+    question: "Berapa lama proses instalasi cold storage?",
+    answer:
+      "Tergantung kapasitas. Ruang pendingin modular kecil (UMKM) memerlukan waktu sekitar 3–7 hari kerja, sedangkan gudang distribusi industrial besar membutuhkan waktu berkisar antara 2–5 minggu termasuk fase pengujian kestabilan suhu/kompresi.",
+  },
+  {
+    question: "Apakah PT Usaha Jaya Selalu menangani standar keamanan pangan?",
+    answer:
+      "Semua rancangan sistem insulasi kami (PU/PIR panel) dirancang dengan parameter sanitasi tinggi untuk memenuhi kepatuhan regulasi BPOM dan mendukung audit sertifikasi HACCP maupun ISO 22000.",
+  },
+  {
+    question: "Bagaimana sistem garansi dan maintenance setelah instalasi?",
+    answer:
+      "Setiap instalasi baru mendapatkan masa garansi purnajual selama 12 bulan penuh mencakup perbaikan operasional dan kompresor utama, serta layanan preventive maintenance berkala sesuai kontrak kesepakatan.",
+  },
+  {
+    question:
+      "Apakah bisa menangani proyek skala kecil (UMKM) maupun besar (pabrik)?",
+    answer:
+      "Ya. Kami menangani proyek cold storage mulai dari skala cold room terjangkau berkapasitas 2 ton untuk wirausaha F&B lokal hingga gudang pendingin logistik (walk-in freezer/chiller room) berkapasitas ratusan ton bagi pabrik besar.",
+  },
+  {
+    question: "Berapa estimasi biaya untuk kapasitas tertentu?",
+    answer:
+      "Biaya instalasi dipengaruhi oleh spesifikasi teknis unit (kapasitas PK kompresor, ketebalan insulasi polyurethane, dan tipe refrigerant). Hubungi kami melalui tombol konsultasi untuk mendapatkan perhitungan penawaran harga (RAB) resmi secara spesifik.",
+  },
+];
+---
+
+<SectionWrapper id="faq">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+    <div class="lg:col-span-5">
+      <div
+        class="tag-accent uppercase tracking-widest font-mono text-xs mb-3 font-bold"
+      >
+        Pusat Bantuan
+      </div>
+
+      <h2
+        class="font-heading font-semibold text-3xl md:text-4xl text-white mb-6"
+      >
+        Pertanyaan yang Sering Diajukan
+      </h2>
+
+      <p class="font-body text-sm leading-relaxed text-white opacity-85">
+        Kami merangkum jawaban atas beberapa hal krusial yang kerap ditanyakan
+        oleh para procurement manager maupun pemilik bisnis mengenai pengerjaan
+        cold storage.
+      </p>
+    </div>
+
+    <div class="lg:col-span-7">
+      <Accordion items={faqItems} class="text-white" />
+    </div>
+  </div>
+</SectionWrapper>
+
+<style>
+  .tag-accent {
+    color: var(--color-accent);
+  }
+</style>

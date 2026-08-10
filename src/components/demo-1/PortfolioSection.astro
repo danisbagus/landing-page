@@ -1,0 +1,72 @@
+---
+import SectionWrapper from "../shared/SectionWrapper.astro";
+import PortfolioCard from "./PortfolioCard.astro";
+import CTAGroup from "../shared/CTAGroup.astro";
+
+const projects = [
+  {
+    title: "Fasilitas Pengolahan Daging - Jakarta",
+    location: "Sunter, Jakarta Utara",
+    capacity: "Cold Room 40m²",
+    challenge:
+      "Kebutuhan ruangan terbatas dengan operasional muat-bongkar konstan yang mewajibkan kestabilan suhu -18°C hingga -20°C non-stop 24 jam sehari.",
+    solution:
+      "Penerapan panel insulasi polyurethane (PU) densitas tinggi sirkulasi optimal, dikombinasikan dengan sistem kompresor 7.5 PK berefisiensi tinggi yang menghemat daya 15% dari standar industri.",
+    image: "/images/demo-1/portofolio-1.jpg",
+  },
+  {
+    title: "Gudang Ekspor Seafood - Surabaya",
+    location: "Tanjung Perak, Surabaya",
+    capacity: "Kapasitas 150m³",
+    challenge:
+      "Wajib mempertahankan suhu konsisten -25°C dengan pelaporan kondisi suhu otomatis real-time sebagai syarat verifikasi kelayakan ekspor pangan internasional.",
+    solution:
+      "Konstruksi panel PIR premium ketebalan 150mm secara presisi, terintegrasi penuh dengan panel digital berbasis PLC untuk monitoring suhu dan pencatatan logger otomatis 24/7.",
+    image: "/images/demo-1/portofolio-2.jpg",
+  },
+];
+---
+
+<SectionWrapper id="portfolio" light={true}>
+  <div class="mb-14">
+    <div
+      class="tag-accent uppercase tracking-widest font-mono text-xs mb-3 font-bold"
+    >
+      Dokumentasi Proyek
+    </div>
+    <h2 class="font-heading font-semibold text-3xl md:text-4xl text-brand-text">
+      Proyek yang Telah Kami Tangani
+    </h2>
+  </div>
+
+  <div class="flex flex-col gap-8 mb-12">
+    {
+      projects.map((project) => (
+        <PortfolioCard
+          title={project.title}
+          location={project.location}
+          capacity={project.capacity}
+          challenge={project.challenge}
+          solution={project.solution}
+          image={project.image}
+        />
+      ))
+    }
+  </div>
+
+  <div class="flex justify-center">
+    <CTAGroup
+      primary={{ label: "Diskusikan Proyek Serupa", href: "#cta" }}
+      secondary={{ label: "Lihat Semua Proyek", href: "#portfolio" }}
+    />
+  </div>
+</SectionWrapper>
+
+<style>
+  .tag-accent {
+    color: var(--color-accent);
+  }
+  .text-brand-text {
+    color: var(--color-text);
+  }
+</style>
