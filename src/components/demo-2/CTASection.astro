@@ -1,0 +1,47 @@
+---
+// TODO: Ganti nomor WA
+const WA_NUMBER = "6280000000000";
+const WA_MESSAGE = encodeURIComponent(
+    "Halo Shoecare.Sub, sepatu saya kondisinya [isi di sini] — bisa dibantu cek treatment yang cocok?",
+);
+const WA_LINK = `https://wa.me/${WA_NUMBER}?text=${WA_MESSAGE}`;
+---
+
+{
+    /* Membawa porsi visual dominan Oranye untuk 'Active CTA' zone yang sangat reaktif */
+}
+<section
+    class="w-full bg-[#ff6b35] py-[80px] lg:py-[120px] px-[16px] lg:px-[64px] font-[Inter] relative"
+>
+    <div
+        class="max-w-[1280px] mx-auto text-center flex flex-col items-center gap-[24px]"
+    >
+        <h2
+            class="font-['Hanken_Grotesk'] text-[32px] leading-[40px] lg:text-[48px] lg:leading-[56px] font-bold tracking-[-0.02em] text-[#ffffff] max-w-[800px]"
+        >
+            Jangan Tunggu Sampai Makin Kotor
+        </h2>
+
+        <p
+            class="text-[16px] lg:text-[18px] leading-[28px] text-[#ffffff] max-w-[600px] opacity-90 mx-auto"
+        >
+            Makin lama dibiarkan, makin susah dibersihkan. Chat sekarang,
+            ceritakan kondisi sepatumu, dan biar tim Shoecare.Sub yang urus
+            sisanya — termasuk di luar jam kerja, kami tetap bisa dihubungi.
+        </p>
+
+        <div class="mt-[16px]">
+            {
+                /* CTA Inverse style: tombol Deep Dark dengan teks putih agar kontras melawan oranye */
+            }
+            <a
+                href={WA_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center bg-[#1a1a1d] text-[#ffffff] font-semibold px-[32px] py-[16px] rounded-[4px] hover:bg-[#2f3132] transition-colors duration-200 shadow-md"
+            >
+                Chat via WhatsApp
+            </a>
+        </div>
+    </div>
+</section>

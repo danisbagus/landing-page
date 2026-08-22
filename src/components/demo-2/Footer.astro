@@ -1,0 +1,104 @@
+---
+const WA_NUMBER = "6280000000000";
+const WA_LINK = `https://wa.me/${WA_NUMBER}`;
+---
+
+<footer
+    class="w-full bg-[#1A2332] py-[64px] lg:pt-[100px] lg:pb-[40px] px-[16px] lg:px-[64px] font-['Inter'] relative border-t border-[#47464b]/30"
+>
+    <div class="max-w-[1280px] mx-auto flex flex-col">
+        {/* Grid Content */}
+        <div
+            class="grid grid-cols-1 md:grid-cols-12 gap-[40px] lg:gap-[64px] mb-[64px]"
+        >
+            {/* Brand & Description (Col Span 12 or 5) */}
+            <div
+                class="md:col-span-12 lg:col-span-5 flex flex-col items-start gap-[24px]"
+            >
+                {/* Logo Brand */}
+                <a
+                    href="/"
+                    class="font-['Hanken_Grotesk'] text-[24px] font-bold text-[#ffffff] tracking-[-0.02em]"
+                >
+                    Shoecare<span class="text-[#00b4d8]">.Sub</span>
+                </a>
+                <p
+                    class="text-[#a1a1aa] text-[14px] leading-[22px] max-w-[400px]"
+                >
+                    Workshop perawatan sepatu premium dengan pendekatan teknis
+                    dan standar profesional di Surabaya. Memulihkan estetika dan
+                    menjaga durabilitas alas kaki Anda.
+                </p>
+            </div>
+
+            {/* Workshop */}
+            <div class="md:col-span-6 lg:col-span-3 flex flex-col gap-[16px]">
+                <h4
+                    class="font-['JetBrains_Mono'] text-[#00b4d8] text-[12px] uppercase tracking-[0.05em] font-medium"
+                >
+                    Workshop
+                </h4>
+                <div
+                    class="flex flex-col gap-[8px] text-[#e2e2e4] text-[14px] leading-[22px]"
+                >
+                    <p>Jl. Gubeng Kertajaya No. 12</p>
+                    <p>Surabaya, Jawa Timur</p>
+                    <p>60281</p>
+                </div>
+            </div>
+
+            {/* Jam Operasional */}
+            <div class="md:col-span-6 lg:col-span-4 flex flex-col gap-[16px]">
+                <h4
+                    class="font-['JetBrains_Mono'] text-[#00b4d8] text-[12px] uppercase tracking-[0.05em] font-medium"
+                >
+                    Jam Operasional
+                </h4>
+                <div
+                    class="flex flex-col gap-[8px] text-[#e2e2e4] text-[14px] leading-[22px]"
+                >
+                    <p>Senin - Sabtu: 09:00 - 20:00</p>
+                    <p>Minggu: Tutup</p>
+                </div>
+            </div>
+        </div>
+
+        {/* Divider */}
+        <div class="w-full h-[1px] bg-[#47464b]/50 mb-[24px]"></div>
+
+        {/* Bottom Bar */}
+        <div
+            class="flex flex-col lg:flex-row justify-between items-center gap-[24px] lg:gap-[16px]"
+        >
+            {/* Social Links */}
+            <div
+                class="flex items-center gap-[24px] font-['JetBrains_Mono'] text-[12px] text-[#e2e2e4] uppercase font-medium tracking-[0.05em]"
+            >
+                <a
+                    href="#"
+                    class="hover:text-[#00b4d8] transition-colors duration-200"
+                    >Instagram</a
+                >
+                <a
+                    href="#"
+                    class="hover:text-[#00b4d8] transition-colors duration-200"
+                    >Tiktok</a
+                >
+                <a
+                    href={WA_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-[#00b4d8] transition-colors duration-200"
+                    >Whatsapp</a
+                >
+            </div>
+
+            {/* Copyright */}
+            <p
+                class="font-['JetBrains_Mono'] text-[12px] text-[#71717a] tracking-[0.02em] text-center lg:text-right"
+            >
+                © 2024 Shoecare.Sub. Technical Shoe Restoration.
+            </p>
+        </div>
+    </div>
+</footer>

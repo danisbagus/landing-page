@@ -1,0 +1,186 @@
+---
+const WA_NUMBER = "6280000000000";
+const WA_LINK = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo Shoecare.Sub, saya mau cuci sepatu 👟")}`;
+---
+
+<nav
+    id="main-nav"
+    class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 font-['Inter'] bg-[#1A2332] py-[20px]"
+>
+    <div
+        class="max-w-[1280px] mx-auto px-[16px] lg:px-[64px] flex items-center justify-between"
+    >
+        {/* Logo Area */}
+        <a
+            href="/"
+            class="font-['Hanken_Grotesk'] text-[24px] font-bold text-[#ffffff] tracking-[-0.02em]"
+        >
+            Shoecare<span class="text-[#00b4d8]">.Sub</span>
+        </a>
+
+        {/* Desktop Menu */}
+        <div class="hidden md:flex items-center gap-[32px]">
+            <a
+                href="#layanan"
+                class="text-[14px] font-medium text-[#e2e2e4] hover:text-[#00b4d8] transition-colors"
+                >Layanan</a
+            >
+            <a
+                href="#portfolio"
+                class="text-[14px] font-medium text-[#e2e2e4] hover:text-[#00b4d8] transition-colors"
+                >Hasil</a
+            >
+            <a
+                href="#testimoni"
+                class="text-[14px] font-medium text-[#e2e2e4] hover:text-[#00b4d8] transition-colors"
+                >Testimoni</a
+            >
+
+            <a
+                href={WA_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bg-[#ff6b35] text-[#ffffff] text-[14px] font-semibold px-[20px] py-[10px] rounded-[4px] hover:shadow-[0_4px_0_0_#1a1a1d] transition-all duration-200"
+            >
+                Tanya Admin
+            </a>
+        </div>
+
+        {/* Mobile Hamburger Button */}
+        <button
+            id="mobile-menu-btn"
+            class="md:hidden flex flex-col items-center justify-center w-[40px] h-[40px] border border-[#47464b] rounded-[4px] bg-transparent text-[#ffffff]"
+            aria-label="Toggle Menu"
+        >
+            {/* Hamburger Icon */}
+            <svg
+                id="icon-open"
+                class="block w-[24px] h-[24px]"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+            {/* Close (X) Icon */}
+            <svg
+                id="icon-close"
+                class="hidden w-[24px] h-[24px]"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <path d="M18 6L6 18M6 6l12 12"></path>
+            </svg>
+        </button>
+    </div>
+
+    {/* Mobile Dropdown Menu */}
+    <div
+        id="mobile-dropdown"
+        class="hidden absolute top-full left-0 right-0 bg-[#1A2332] border-b border-[#47464b] shadow-sm flex-col font-['Inter']"
+    >
+        <a
+            href="#layanan"
+            class="mobile-link px-[24px] py-[16px] text-[15px] font-medium text-[#ffffff] border-b border-[#47464b]"
+        >
+            Layanan
+        </a>
+        <a
+            href="#portfolio"
+            class="mobile-link px-[24px] py-[16px] text-[15px] font-medium text-[#ffffff] border-b border-[#47464b]"
+        >
+            Hasil
+        </a>
+        <a
+            href="#testimoni"
+            class="mobile-link px-[24px] py-[16px] text-[15px] font-medium text-[#ffffff] border-b border-[#47464b]"
+        >
+            Testimoni
+        </a>
+        <div class="px-[24px] py-[20px]">
+            <a
+                href={WA_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-center w-full bg-[#ff6b35] text-[#ffffff] text-[15px] font-semibold px-[20px] py-[12px] rounded-[4px]"
+            >
+                Tanya Admin
+            </a>
+        </div>
+    </div>
+</nav>
+
+<script>
+    const nav = document.getElementById("main-nav");
+    const btn = document.getElementById("mobile-menu-btn");
+    const dropdown = document.getElementById("mobile-dropdown");
+    const iconOpen = document.getElementById("icon-open");
+    const iconClose = document.getElementById("icon-close");
+    const links = document.querySelectorAll(".mobile-link");
+
+    // Mengganti background pada saat Scroll
+    if (nav) {
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 10) {
+                nav.classList.add(
+                    "bg-[#1A2332]/90",
+                    "backdrop-blur-md",
+                    "border-b",
+                    "border-[#47464b]",
+                    "py-[12px]",
+                );
+                nav.classList.remove("bg-[#1A2332]", "py-[20px]");
+            } else {
+                nav.classList.add("bg-[#1A2332]", "py-[20px]");
+                nav.classList.remove(
+                    "bg-[#1A2332]/90",
+                    "backdrop-blur-md",
+                    "border-b",
+                    "border-[#47464b]",
+                    "py-[12px]",
+                );
+            }
+        });
+    }
+
+    // Toggle menu hamburger
+    if (btn && dropdown && iconOpen && iconClose) {
+        btn.addEventListener("click", () => {
+            const isHidden = dropdown.classList.contains("hidden");
+            if (isHidden) {
+                dropdown.classList.remove("hidden");
+                dropdown.classList.add("flex");
+                iconOpen.classList.add("hidden");
+                iconOpen.classList.remove("block");
+                iconClose.classList.remove("hidden");
+                iconClose.classList.add("block");
+            } else {
+                dropdown.classList.add("hidden");
+                dropdown.classList.remove("flex");
+                iconOpen.classList.remove("hidden");
+                iconOpen.classList.add("block");
+                iconClose.classList.add("hidden");
+                iconClose.classList.remove("block");
+            }
+        });
+
+        // Autoclose menu ketika link pada mobile di klik
+        links.forEach((link) => {
+            link.addEventListener("click", () => {
+                dropdown.classList.add("hidden");
+                dropdown.classList.remove("flex");
+                iconOpen.classList.remove("hidden");
+                iconOpen.classList.add("block");
+                iconClose.classList.add("hidden");
+                iconClose.classList.remove("block");
+            });
+        });
+    }
+</script>

@@ -1,0 +1,71 @@
+---
+const steps = [
+    {
+        num: "01",
+        title: "Chat via WhatsApp",
+        desc: "Ceritakan kondisi sepatumu — jenis bahan, tingkat kotor, atau masalah spesifik. Tim kami bantu rekomendasikan treatment yang pas.",
+    },
+    {
+        num: "02",
+        title: "Antar / Dijemput Gratis",
+        desc: "Bisa datang langsung ke workshop, atau manfaatkan layanan antar-jemput gratis se-Surabaya (syarat berlaku untuk jarak jauh).",
+    },
+    {
+        num: "03",
+        title: "Sepatu Dikerjakan",
+        desc: "Proses pengerjaan sesuai estimasi waktu layanan — dari 1 hari untuk Fast Clean sampai beberapa hari untuk treatment khusus.",
+    },
+    {
+        num: "04",
+        title: "Sepatu Siap Dipakai",
+        desc: "Setelah selesai, sepatu diantar kembali ke lokasimu — bersih, harum, dan siap dipakai lagi seperti baru.",
+    },
+];
+---
+
+{/* Background `#ffffff` untuk kontras melompat dari SocialProof `#1a1a1d` */}
+<section
+    class="w-full bg-[#ffffff] py-[80px] lg:py-[120px] px-[16px] lg:px-[64px] font-[Inter]"
+>
+    <div class="max-w-[1280px] mx-auto flex flex-col gap-[48px] lg:gap-[64px]">
+        {/* Header Section */}
+        <div class="text-center md:text-left flex flex-col gap-[16px]">
+            <h2
+                class="font-['Hanken_Grotesk'] text-[28px] leading-[34px] lg:text-[32px] lg:leading-[40px] font-semibold tracking-[-0.01em] text-[#1a1a1d]"
+            >
+                Prosesnya Simpel, Nggak Perlu Ribet
+            </h2>
+        </div>
+
+        {/* Linear Process Map (grid col 4 pada Desktop) */}
+        <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[32px] lg:gap-[24px]"
+        >
+            {
+                steps.map((step, index) => (
+                    <div class="flex flex-col gap-[16px] relative group">
+                        {/* Garis Horizontal Penghubung (Hanya muncul di Desktop antara item) */}
+                        {index !== steps.length - 1 && (
+                            <div class="hidden lg:block absolute top-[24px] left-[60px] right-[-20px] h-[1px] border-t border-dashed border-[#d1d1d6] z-0" />
+                        )}
+
+                        {/* Nomor Step Technical - Level 1 (Solid #ffffff dg border menyala ketika dilirik) */}
+                        <div class="w-[48px] h-[48px] bg-[#ffffff] border border-[#d1d1d6] flex items-center justify-center font-['JetBrains_Mono'] text-[16px] font-bold text-[#00b4d8] shadow-sm relative z-10 transition-colors group-hover:border-[#00b4d8]">
+                            {step.num}
+                        </div>
+
+                        {/* Konten Text */}
+                        <div class="flex flex-col gap-[8px]">
+                            <h3 class="font-semibold text-[16px] leading-[24px] text-[#1a1a1d]">
+                                {step.title}
+                            </h3>
+                            <p class="text-[14px] leading-[20px] text-[#47464b]">
+                                {step.desc}
+                            </p>
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</section>

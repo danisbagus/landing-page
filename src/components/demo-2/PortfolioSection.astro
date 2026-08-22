@@ -1,0 +1,143 @@
+---
+const cases = [
+    {
+        id: 1,
+        masalah: "Upper canvas putih menguning karena jarang dicuci",
+        treatment: "Rewhitening Upper",
+        hasil: "Upper kembali putih bersih, warna merata",
+        imageBefore: "/images/demo-2/portofolio-1-before.png",
+        imageAfter: "/images/demo-2/portofolio-1-after.png",
+    },
+    {
+        id: 2,
+        masalah: "Tekstur suede keras dan memudar karena kehujanan",
+        treatment: "Deep Clean + Suede Treatment",
+        hasil: "Suede kembali lembut, warna asli naik kembali",
+        imageBefore: "/images/demo-2/portofolio-2-before.png",
+        imageAfter: "/images/demo-2/portofolio-2-after.png",
+    },
+    {
+        id: 3,
+        masalah: "Noda mud pekat di midsole dan insole berbau",
+        treatment: "Deep Clean",
+        hasil: "Sol bersih tajam, bagian dalam bebas bau bakteri",
+        imageBefore: "/images/demo-2/portofolio-3-before.png",
+        imageAfter: "/images/demo-2/portofolio-3-after.png",
+    },
+    {
+        id: 4,
+        masalah: "Warna hitam canvas kusam dan pudar kemerahan",
+        treatment: "Repaint Hitam Permanen",
+        hasil: "Hitam pekat solid seperti sepatu baru keluar box",
+        imageBefore: "/images/demo-2/portofolio-4-before.png",
+        imageAfter: "/images/demo-2/portofolio-4-after.png",
+    },
+];
+---
+
+{
+    /* Background `#f5f5f7` (Surface Base) bergantian dengan fitur yang `#ffffff` */
+}
+<section
+    id="portfolio"
+    class="w-full bg-[#f5f5f7] py-[80px] lg:py-[120px] px-[16px] lg:px-[64px] font-[Inter]"
+>
+    <div class="max-w-[1280px] mx-auto flex flex-col gap-[48px] lg:gap-[64px]">
+        {/* Header Section */}
+        <div class="text-center md:text-left flex flex-col gap-[16px]">
+            <h2
+                class="font-['Hanken_Grotesk'] text-[28px] leading-[34px] lg:text-[32px] lg:leading-[40px] font-semibold tracking-[-0.01em] text-[#1a1a1d]"
+            >
+                Lihat Sendiri Hasilnya — Bukan Cuma Kata-Kata
+            </h2>
+            <p class="text-[16px] leading-[24px] text-[#47464b] max-w-[800px]">
+                Kami nggak cuma bilang "hasil maksimal" — ini contoh nyata
+                bagian dari ribuan pasang sepatu yang sudah kami tangani dengan
+                teliti.
+            </p>
+        </div>
+
+        {
+            /* Portofolio Grid - 2 Kolom di Desktop agar bisa menampung rincian spesifikasi Before-After lebar */
+        }
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-[24px] lg:gap-[32px]">
+            {
+                cases.map((item) => (
+                    <div class="bg-[#ffffff] border border-[#d1d1d6] rounded-[8px] overflow-hidden hover:shadow-[0_4px_0_0_#1a1a1d] transition-shadow duration-300 flex flex-col">
+                        {/* Visual Split Before-After (Static Preview meniru blueprint Slider) */}
+                        <div class="w-full flex h-[240px] md:h-[280px] relative border-b border-[#eeeef0]">
+                            {/* Bagian Kiri KOTOR */}
+                            <div class="w-1/2 relative bg-[#e2e2e4]">
+                                {/* TODO: Ganti gambar [PLACEHOLDER] ini dengan foto Real 'Before' */}
+                                <img
+                                    src={
+                                        item.imageBefore ||
+                                        `https://placehold.co/400x400/e2e2e4/1a1a1d?text=BEFORE`
+                                    }
+                                    alt="Kondisi kotor"
+                                    class="w-full h-full object-cover"
+                                />
+                                <div class="absolute top-[8px] left-[8px] bg-[#1a1a1d] text-[#ffffff] px-[6px] py-[2px] rounded-[4px] font-['JetBrains_Mono'] text-[10px] sm:text-[12px] leading-[16px] tracking-[0.05em] uppercase">
+                                    Sebelum
+                                </div>
+                            </div>
+
+                            {/* Divider Biru */}
+                            <div class="w-[2px] bg-[#00b4d8] flex-shrink-0 z-10" />
+
+                            {/* Bagian Kanan BERSIH */}
+                            <div class="w-1/2 relative bg-[#f9f9fb]">
+                                {/* TODO: Ganti gambar [PLACEHOLDER] ini dengan foto Real 'After' bersudut sama */}
+                                <img
+                                    src={
+                                        item.imageAfter ||
+                                        `https://placehold.co/400x400/ffffff/1a1a1d?text=AFTER`
+                                    }
+                                    alt="Kondisi bersih"
+                                    class="w-full h-full object-cover"
+                                />
+                                <div class="absolute top-[8px] right-[8px] bg-[#00b4d8] text-[#ffffff] px-[6px] py-[2px] rounded-[4px] font-['JetBrains_Mono'] text-[10px] sm:text-[12px] leading-[16px] tracking-[0.05em] uppercase">
+                                    Sesudah
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Tabel Fakta Teknis / Spesifikasi Layanan */}
+                        <div class="p-[20px] lg:p-[24px] flex flex-col gap-[12px]">
+                            <div class="grid grid-cols-[80px_1fr] sm:grid-cols-[100px_1fr] gap-[12px] items-start">
+                                <div class="font-['JetBrains_Mono'] text-[12px] leading-[18px] text-[#a1a1aa] uppercase tracking-[0.05em]">
+                                    Masalah:
+                                </div>
+                                <div class="text-[14px] leading-[20px] text-[#1a1a1d]">
+                                    {item.masalah}
+                                </div>
+                            </div>
+
+                            <div class="w-full h-[1px] bg-[#f3f3f5]" />
+
+                            <div class="grid grid-cols-[80px_1fr] sm:grid-cols-[100px_1fr] gap-[12px] items-start">
+                                <div class="font-['JetBrains_Mono'] text-[12px] leading-[18px] text-[#a1a1aa] uppercase tracking-[0.05em]">
+                                    Treatment:
+                                </div>
+                                <div class="text-[14px] leading-[20px] text-[#00b4d8] font-medium">
+                                    {item.treatment}
+                                </div>
+                            </div>
+
+                            <div class="w-full h-[1px] bg-[#f3f3f5]" />
+
+                            <div class="grid grid-cols-[80px_1fr] sm:grid-cols-[100px_1fr] gap-[12px] items-start">
+                                <div class="font-['JetBrains_Mono'] text-[12px] leading-[18px] text-[#a1a1aa] uppercase tracking-[0.05em]">
+                                    Hasil:
+                                </div>
+                                <div class="text-[14px] leading-[20px] text-[#1a1a1d] font-semibold">
+                                    {item.hasil}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</section>

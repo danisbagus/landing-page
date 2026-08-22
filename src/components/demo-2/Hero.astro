@@ -1,0 +1,260 @@
+---
+// TODO: Ganti nomor WA di bawah dengan nomor WhatsApp bisnis yang asli (format: 628...)
+const WA_NUMBER = "6280000000000";
+
+// Pesan pre-filled sesuai konteks copydeck Hero
+const WA_MESSAGE = encodeURIComponent(
+    "Halo Shoecare.Sub, saya mau tanya-tanya soal cuci sepatu 🙏",
+);
+const WA_LINK = `https://wa.me/${WA_NUMBER}?text=${WA_MESSAGE}`;
+---
+
+<section
+    class="relative w-full bg-[#ffffff] pt-[120px] lg:pt-[160px] pb-[80px] lg:pb-[120px] px-[16px] lg:px-[64px] font-[Inter] overflow-hidden"
+>
+    {/* Max-width container 1280px */}
+    <div
+        class="max-w-[1280px] mx-auto flex flex-col lg:flex-row gap-[64px] items-center"
+    >
+        {/* Konten Teks Container (Kiri) */}
+        <div
+            class="flex-1 flex flex-col items-start gap-[24px] lg:max-w-[500px]"
+        >
+            {/* Eyebrow / Label */}
+            <div class="flex items-center gap-[8px]">
+                <div class="w-[6px] h-[6px] bg-[#ff6b35]"></div>
+                <span
+                    class="font-['JetBrains_Mono'] text-[10px] lg:text-[12px] font-bold text-[#8f8f99] uppercase tracking-[0.1em]"
+                >
+                    Technical Footwear Restoration
+                </span>
+            </div>
+
+            {/* H1 Headline */}
+            <h1
+                class="font-['Hanken_Grotesk'] text-[36px] leading-[44px] lg:text-[56px] lg:leading-[64px] font-bold text-[#1a1a1d] tracking-[-0.03em]"
+            >
+                Sepatu Kotor & Kusam,<br class="hidden lg:block" />
+                Balik <span class="text-[#ff6b35]">Bersih</span> Tanpa<br
+                    class="hidden lg:block"
+                />
+                Takut Rusak.
+            </h1>
+
+            {/* Paragraph Text */}
+            <p class="text-[#47464b] text-[16px] leading-[26px]">
+                Dipercaya warga Surabaya sejak 2019, sudah menangani <strong
+                    class="font-semibold text-[#1a1a1d]"
+                    >1.000+ pasang sepatu</strong
+                > dengan garansi cuci ulang & ganti rugi kerusakan untuk semua layanan.
+            </p>
+
+            {/* CTA & Trust Badges */}
+            <div
+                class="flex flex-col sm:flex-row items-start sm:items-center gap-[16px] lg:gap-[24px] mt-[16px] w-full"
+            >
+                {/* CTA Button */}
+                <a
+                    href={WA_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-[12px] bg-[#ff6b35] text-[#ffffff] font-bold text-[14px] px-[32px] py-[16px] uppercase tracking-[0.05em] hover:bg-[#e85a25] hover:shadow-[0_4px_0_0_#1a1a1d] transition-all duration-200 w-full sm:w-auto"
+                >
+                    Chat via WhatsApp
+                    <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M5 12h14"></path>
+                        <path d="M12 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+
+                {/* Trusted Badge */}
+                <div
+                    class="flex items-center gap-[12px] border border-[#e5e7eb] py-[10px] px-[16px] w-full sm:w-auto"
+                >
+                    <div class="flex -space-x-[8px]">
+                        <div
+                            class="w-[28px] h-[28px] rounded-full border-2 border-white bg-gray-200 overflow-hidden"
+                        >
+                            <img
+                                src="https://placehold.co/100x100"
+                                alt="Client"
+                                class="w-full h-full object-cover"
+                            />
+                        </div>
+                        <div
+                            class="w-[28px] h-[28px] rounded-full border-2 border-white bg-gray-300 overflow-hidden"
+                        >
+                            <img
+                                src="https://placehold.co/100x100"
+                                alt="Client"
+                                class="w-full h-full object-cover"
+                            />
+                        </div>
+                        <div
+                            class="w-[28px] h-[28px] rounded-full border-2 border-white bg-[#1a1a1d] text-white flex items-center justify-center text-[10px] font-bold"
+                        >
+                            +1k
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span
+                            class="text-[10px] font-bold text-[#8f8f99] uppercase tracking-[0.05em]"
+                            >Trusted By</span
+                        >
+                        <span class="text-[12px] font-bold text-[#1a1a1d]"
+                            >1,000+ Clients</span
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {/* Visual Kanan - Interactive Before/After Slider */}
+        <div class="flex-1 w-full relative">
+            <div
+                id="before-after-container"
+                class="relative w-full aspect-[4/3] lg:aspect-square bg-[#f3f3f5] overflow-hidden select-none outline outline-1 outline-gray-200 shadow-xl"
+            >
+                {/* AFTER Image (Bottom Layer) */}
+                <img
+                    src="/images/demo-2/hero-shoes-after.png"
+                    alt="Shoecare After Restorasi"
+                    class="absolute inset-0 w-full h-full object-cover"
+                />
+
+                {/* BEFORE Image (Top Layer yang akan diklip via JS) */}
+                <img
+                    id="before-image"
+                    src="/images/demo-2/hero-shoes-before.png"
+                    alt="Shoecare Before Restorasi"
+                    class="absolute inset-0 w-full h-full object-cover"
+                    style="clip-path: inset(0 50% 0 0);"
+                />
+
+                {/* Slider Line Pembatas Tengah */}
+                <div
+                    id="slider-line"
+                    class="absolute top-0 bottom-0 left-[50%] w-[2px] bg-[#ff6b35] transform -translate-x-1/2 flex items-center justify-center pointer-events-none"
+                >
+                    <div
+                        class="w-[24px] h-[24px] bg-[#ff6b35] text-white flex items-center justify-center rounded-[2px] shadow-md"
+                    >
+                        <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="M17 8l4 4-4 4"></path>
+                            <path d="M7 8l-4 4 4 4"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                {/* Range Input Pengontrol Interaksi */}
+                <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="50"
+                    id="slider-range"
+                    class="absolute top-0 left-0 w-full h-full opacity-0 cursor-ew-resize z-20 m-0 p-0"
+                    aria-label="Geser untuk membandingkan sebelum dan sesudah pencucian"
+                />
+
+                {/* Floating Diagnostics Card (Kiri Bawah) */}
+                <div
+                    class="hidden lg:flex absolute bottom-[16px] lg:bottom-[32px] left-[16px] lg:left-[32px] bg-white p-[16px] lg:p-[24px] shadow-lg z-10 pointer-events-none border border-gray-100 flex-col min-w-[200px]"
+                >
+                    <div
+                        class="flex items-center justify-between gap-[24px] mb-[12px] border-b border-gray-100 pb-[8px]"
+                    >
+                        <span
+                            class="font-['JetBrains_Mono'] text-[10px] text-[#8f8f99] uppercase tracking-[0.05em] font-bold"
+                            >Diagnostics</span
+                        >
+                        <div
+                            class="w-[6px] h-[6px] bg-[#ff6b35] rounded-full shadow-[0_0_8px_rgba(255,107,53,0.8)]"
+                        >
+                        </div>
+                    </div>
+                    <div
+                        class="flex flex-col gap-[8px] text-[10px] lg:text-[12px]"
+                    >
+                        <div class="flex justify-between gap-[32px]">
+                            <span class="text-[#8f8f99]">Oxidation:</span>
+                            <span class="font-bold text-[#1a1a1d]"
+                                >High (Midsole)</span
+                            >
+                        </div>
+                        <div class="flex justify-between gap-[32px]">
+                            <span class="text-[#8f8f99]">Material:</span>
+                            <span class="font-bold text-[#1a1a1d]"
+                                >Premium Suede</span
+                            >
+                        </div>
+                        <div class="flex justify-between gap-[32px]">
+                            <span class="text-[#8f8f99]">Action:</span>
+                            <span class="font-bold text-[#ff6b35]"
+                                >Deep Clean</span
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                {/* "RAW / BEFORE" Label Tag */}
+                <div
+                    class="absolute bottom-[16px] lg:bottom-[32px] left-[50%] -translate-x-[110%] bg-white border border-gray-200 px-[8px] py-[4px] text-[8px] lg:text-[10px] font-bold text-[#1a1a1d] font-['JetBrains_Mono'] uppercase tracking-[0.05em] z-10 pointer-events-none shadow-sm"
+                >
+                    RAW / BEFORE
+                </div>
+
+                {/* "RESULT / AFTER" Label Tag */}
+                <div
+                    class="absolute bottom-[16px] lg:bottom-[32px] right-[16px] lg:right-[32px] bg-[#1a1a1d] text-white px-[12px] py-[8px] text-[8px] lg:text-[10px] font-bold font-['JetBrains_Mono'] uppercase tracking-[0.05em] z-10 pointer-events-none shadow-sm"
+                >
+                    RESULT / AFTER
+                </div>
+            </div>
+
+            {/* Vertical Deco Text di Tepi Kanan */}
+            <div
+                class="hidden lg:block absolute top-[50%] right-[-140px] transform rotate-90 origin-left font-['JetBrains_Mono'] text-[10px] text-[#d1d1d6] font-bold uppercase tracking-[0.1em] pointer-events-none whitespace-nowrap"
+            >
+                SYS_PROC: DEEP_CLEAN_V2.0 // EST_2019
+            </div>
+        </div>
+    </div>
+</section>
+
+{
+    /* Logika interaksi Slider Vanila Javascript tanpa plugin/framework JS extra */
+}
+<script>
+    const slider = document.getElementById("slider-range");
+    const beforeImage = document.getElementById("before-image");
+    const sliderLine = document.getElementById("slider-line");
+
+    if (slider && beforeImage && sliderLine) {
+        slider.addEventListener("input", (e) => {
+            const value = (e.target as HTMLInputElement).value;
+            // klip layer gambar "before" dari arah kanan (misal slider 50%, akan klip 100 - 50 = 50% ruang dikanan)
+            beforeImage.style.clipPath = `inset(0 ${100 - parseInt(value)}% 0 0)`;
+            // Geser posisi garis orange pembatas
+            sliderLine.style.left = `${value}%`;
+        });
+    }
+</script>

@@ -1,0 +1,176 @@
+---
+// TODO: Ganti nomor WA di bawah dengan nomor WhatsApp bisnis yang asli (format: 628...)
+const WA_NUMBER = "6280000000000";
+const WA_LINK = `https://wa.me/${WA_NUMBER}?text=`;
+
+const services = [
+    {
+        title: "Fast Clean",
+        desc: "Bagian upper & midsole",
+        time: "1–2 hari",
+        message: "Halo Shoecare.Sub, saya mau tanya layanan Fast Clean",
+        image: "/images/demo-2/fast-clean.png",
+    },
+    {
+        title: "Deep Clean",
+        desc: "Seluruh bagian: upper, outsole, midsole, laces, insole, lining",
+        time: "2–3 hari",
+        message: "Halo Shoecare.Sub, saya mau tanya layanan Deep Clean",
+        image: "/images/demo-2/deep-clean.png",
+    },
+    {
+        title: "One Day Service",
+        desc: "Deep clean versi kilat, request khusus (kondisi kotor perlu dikonsultasikan dulu)",
+        time: "1 hari",
+        message: "Halo Shoecare.Sub, saya mau tanya layanan One Day Service",
+        image: "/images/demo-2/one-day-service.png",
+    },
+    {
+        title: "Rewhitening Upper",
+        desc: "Memutihkan upper canvas putih yang menguning",
+        time: "3–4 hari",
+        message: "Halo Shoecare.Sub, saya mau tanya layanan Rewhitening Upper",
+        image: "/images/demo-2/rewhitening-upper.png",
+    },
+    {
+        title: "Unyellowing Midsole",
+        desc: "Memutihkan midsole yang menguning",
+        time: "5–6 hari",
+        message:
+            "Halo Shoecare.Sub, saya mau tanya layanan Unyellowing Midsole",
+        image: "/images/demo-2/unyellowing-midsole.png",
+    },
+    {
+        title: "Repaint/Recolour",
+        desc: "Ganti warna sepatu secara permanen, semua material",
+        time: "6–7 hari",
+        message: "Halo Shoecare.Sub, saya mau tanya layanan Repaint/Recolour",
+        image: "/images/demo-2/repaint.png",
+    },
+];
+---
+
+{
+    /* Background Surface Base mengembalikan kontras setelah background putih pada ProblemSection */
+}
+<section
+    class="w-full bg-[#f5f5f7] py-[80px] lg:py-[120px] px-[16px] lg:px-[64px] font-[Inter]"
+>
+    <div class="max-w-[1280px] mx-auto flex flex-col gap-[48px] lg:gap-[64px]">
+        {/* Header Section */}
+        <div class="grid grid-cols-4 lg:grid-cols-12 gap-[16px] lg:gap-[24px]">
+            <div
+                class="col-span-4 lg:col-start-3 lg:col-span-8 flex flex-col gap-[16px] text-center"
+            >
+                <h2
+                    class="font-['Hanken_Grotesk'] text-[28px] leading-[34px] lg:text-[32px] lg:leading-[40px] font-semibold tracking-[-0.01em] text-[#1a1a1d]"
+                >
+                    Serahkan ke Shoecare.Sub — Dikerjakan Teliti, Bukan Asal
+                    Bersih
+                </h2>
+                <p class="text-[16px] leading-[24px] text-[#1a1a1d]">
+                    Cuci sepatu yang benar itu bukan cuma soal sabun dan sikat.
+                    Salah teknik atau salah bahan kimia, sepatu yang harusnya
+                    makin bersih malah makin rusak. Di Shoecare.Sub, tiap sepatu
+                    ditangani sesuai jenis bahan dan tingkat kotornya — bukan
+                    disamaratakan. Berikut layanan yang paling sering dipilih:
+                </p>
+            </div>
+        </div>
+
+        {/* Services Grid: 1 col Mobile, 2 col Tablet, 3 col Desktop */}
+        <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[16px] lg:gap-[24px]"
+        >
+            {
+                services.map((service) => (
+                    // Card (Level 1): Bagian atas putih murni, outline 1px. Hover (Level 2): border-accent Technical Cyan
+                    <div class="bg-[#ffffff] border border-[#d1d1d6] rounded-[8px] overflow-hidden hover:border-[#00b4d8] hover:shadow-[0_4px_0_0_rgba(26,26,29,0.05)] transition-all duration-200 flex flex-col">
+                        {/* Visual Area */}
+                        <div class="w-full h-[200px] bg-[#e2e2e4] relative group">
+                            {/* 
+              TODO: Ganti gambar [PLACEHOLDER] dengan foto beresolusi tinggi (Macro). 
+              Disarankan foto hasil layanan bersangkutan berkonsep High-Contrast/Technical.
+            */}
+                            <img
+                                src={
+                                    service.image ||
+                                    `https://placehold.co/600x400/e2e2e4/1a1a1d?text=${encodeURIComponent(service.title)}`
+                                }
+                                alt={`Ilustrasi hasil dari layanan ${service.title}`}
+                                class="w-full h-full object-cover"
+                            />
+                        </div>
+
+                        {/* Konten Card */}
+                        <div class="p-[24px] flex flex-col flex-grow">
+                            {/* Middle: label-caps JetBrains Mono untuk struktur teknis */}
+                            <h3 class="font-['JetBrains_Mono'] text-[12px] leading-[16px] font-medium tracking-[0.05em] uppercase text-[#1a1a1d] mb-[8px]">
+                                {service.title}
+                            </h3>
+
+                            {/* Body deskripsi - Inter */}
+                            <p class="text-[14px] leading-[20px] text-[#1a1a1d] mb-[24px] flex-grow">
+                                {service.desc}
+                            </p>
+
+                            {/* Bottom: Info Harga/Waktu (label-technical) & CTA Teks */}
+                            <div class="border-t border-[#eeeef0] pt-[16px] flex items-center justify-between mt-auto">
+                                <div class="font-['JetBrains_Mono'] text-[13px] leading-[18px] text-[#1a1a1d]">
+                                    <span class="text-[#a1a1aa] mr-1">
+                                        EST:
+                                    </span>{" "}
+                                    {service.time}
+                                </div>
+
+                                {/* CTA link spesifik item ke WA */}
+                                <a
+                                    href={`${WA_LINK}${encodeURIComponent(service.message)}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="font-medium text-[#00b4d8] text-[14px] inline-flex items-center hover:underline"
+                                >
+                                    Tanya via WA &rarr;
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+
+        {
+            /* Banner Ekstensi Layanan - Workshop Dark Overlay untuk kontras maksimal */
+        }
+        <div
+            class="bg-[#1A2332] rounded-[8px] p-[24px] lg:p-[40px] text-[#ffffff] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-[24px]"
+        >
+            <div class="flex-1 max-w-[800px]">
+                <h3
+                    class="font-['Hanken_Grotesk'] text-[20px] leading-[28px] font-semibold mb-[8px]"
+                >
+                    Bukan Cuma Sepatu
+                </h3>
+                <p
+                    class="text-[14px] lg:text-[16px] leading-[24px] text-[#f5f5f7] opacity-90"
+                >
+                    Selain sepatu, Shoecare.Sub juga menangani perawatan tas,
+                    topi, helm, koper, hingga perlengkapan bayi seperti stroller
+                    dan car seat. Satu tempat, banyak barang kesayangan yang
+                    bisa dirawat.
+                </p>
+            </div>
+            <div class="w-full lg:w-auto mt-[8px] lg:mt-0">
+                {/* Ghost Button: Outline Technical Cyan */}
+                <a
+                    href={`${WA_LINK}${encodeURIComponent("Halo Shoecare.Sub, mau tanya layanan selain sepatu (tas/topi/stroller)")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center border border-[#00b4d8] text-[#00b4d8] font-medium px-[24px] py-[12px] rounded-[4px] hover:bg-[#00b4d8] hover:text-[#1a1a1d] transition-colors duration-200 w-full lg:w-auto"
+                >
+                    Lihat Semua Layanan &rarr;
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
