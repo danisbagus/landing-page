@@ -1,0 +1,48 @@
+---
+// SocialProof.astro
+---
+
+<section class="w-full bg-[#0E1C2F] py-[96px]">
+    <div class="mx-auto max-w-[1280px] px-[16px] lg:px-[48px]">
+        {
+            /* Note: Sesuai copy-deck, section ini sengaja dibiarkan placeholder untuk data real. Mengarang indikator = merusak kredibilitas brand "transparan". */
+        }
+
+        <div
+            class="border border-[#44474C] border-dashed p-[32px] text-center mb-[48px]"
+        >
+            <p
+                class="font-['JetBrains_Mono'] text-[14px] text-[#FFFFFF]/50 uppercase tracking-[0.1em]"
+            >
+                [PLACEHOLDER: Angka / Track Record (Tahun beroperasi, jumlah
+                proyek, dll.)]
+            </p>
+            <p class="font-['Inter'] text-[14px] text-[#FFFFFF]/40 mt-[8px]">
+                *Jangan ditampilkan sebagai stat counter sebelum ada angka yang
+                bisa dipertanggungjawabkan.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-[24px] mb-[48px]">
+            {
+                [1, 2, 3].map((item) => (
+                    <div class="border border-[#44474C] border-dashed p-[40px] flex flex-col items-center justify-center min-h-[220px]">
+                        <p class="font-['JetBrains_Mono'] text-[14px] text-[#FFFFFF]/50 uppercase tracking-[0.1em] text-center leading-relaxed">
+                            [PLACEHOLDER: Testimoni Klien {item}]<br />
+                            - Nama Lengkap
+                            <br />- Jabatan, Perusahaan
+                        </p>
+                    </div>
+                ))
+            }
+        </div>
+
+        <div class="border border-[#44474C] border-dashed p-[32px] text-center">
+            <p
+                class="font-['JetBrains_Mono'] text-[14px] text-[#FFFFFF]/50 uppercase tracking-[0.1em]"
+            >
+                [PLACEHOLDER: Sertifikasi / Logo Klien (ISO, SMK3, Welder)]
+            </p>
+        </div>
+    </div>
+</section>

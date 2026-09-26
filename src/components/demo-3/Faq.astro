@@ -1,0 +1,151 @@
+---
+// Faq.astro
+const faqs = [
+    {
+        question: "Berapa lama proses pengerjaan biasanya?",
+        answer: "Tergantung skala dan kompleksitas proyek — mulai dari perbaikan/modifikasi kecil sampai fabrikasi struktur besar. Setelah kami terima spesifikasi Anda, kami berikan estimasi timeline konkret berdasarkan gambar kerja, bukan perkiraan kasar.",
+    },
+    {
+        question: "Apakah bisa kerja di lokasi pabrik yang masih beroperasi?",
+        answer: "Bisa. Kami sesuaikan jadwal dan metode kerja dengan kondisi operasional pabrik Anda, termasuk opsi pengerjaan di luar jam produksi jika dibutuhkan.",
+    },
+    {
+        question: "Bagaimana kalau spesifikasi berubah di tengah proyek?",
+        answer: "Perubahan spesifikasi didiskusikan dan disepakati ulang sebelum dilanjutkan ke tahap produksi berikutnya — supaya tidak ada bagian pekerjaan yang harus dibongkar ulang karena miskomunikasi.",
+    },
+    {
+        question: "Apakah ada garansi untuk hasil pekerjaan?",
+        answer: "[PLACEHOLDER: perlu kebijakan garansi real dari pemilik usaha — misal garansi struktur 1 tahun, dsb.]",
+    },
+    {
+        question: "Area layanan Danza Karya Teknik sampai mana?",
+        answer: "[PLACEHOLDER: perlu konfirmasi — apakah hanya Surabaya-Sidoarjo, atau mencakup wilayah Jawa Timur lebih luas.]",
+    },
+];
+---
+
+<section class="w-full bg-[#0E1C2F] py-[96px] border-b border-[#C5C6CD]/20">
+    <div class="mx-auto max-w-[800px] px-[16px] lg:px-[48px]">
+        <div class="flex flex-col items-center text-center mb-[48px]">
+            <span
+                class="font-['JetBrains_Mono'] text-[12px] font-medium leading-[1] tracking-[0.1em] text-[#FD761A] mb-[16px] uppercase"
+            >
+                FAQ
+            </span>
+            <h2
+                class="font-['Archivo_Narrow'] text-[32px] md:text-[40px] font-bold leading-[1.2] tracking-[-0.02em] text-[#FFFFFF]"
+            >
+                Pertanyaan yang Sering Diajukan
+            </h2>
+        </div>
+
+        <div class="flex flex-col border-t-2 border-[#FFFFFF]/20 faq-container">
+            {
+                faqs.map((faq, index) => (
+                    <div class="faq-item border-b border-[#FFFFFF]/10 bg-transparent transition-colors hover:bg-[#FFFFFF]/5">
+                        <button
+                            type="button"
+                            class="faq-button w-full text-left py-[24px] px-[24px] flex items-center justify-between focus:outline-none"
+                            aria-expanded={index === 0 ? "true" : "false"}
+                            data-index={index}
+                        >
+                            <h3
+                                class={`faq-title font-['Archivo_Narrow'] text-[20px] font-semibold leading-[1.3] pr-[24px] transition-colors ${index === 0 ? "text-[#FD761A]" : "text-[#FFFFFF]"}`}
+                            >
+                                {faq.question}
+                            </h3>
+                            <span
+                                class={`faq-icon font-['JetBrains_Mono'] text-[24px] text-[#FFFFFF] flex-shrink-0 transition-transform duration-300 ${index === 0 ? "rotate-180" : ""}`}
+                            >
+                                {index === 0 ? "—" : "+"}
+                            </span>
+                        </button>
+
+                        <div
+                            class={`faq-content overflow-hidden transition-all duration-300 ease-in-out ${index === 0 ? "max-h-[300px] opacity-100 pb-[24px]" : "max-h-0 opacity-0"}`}
+                        >
+                            <div class="px-[24px] pt-[8px]">
+                                <p
+                                    class={`font-['Inter'] text-[16px] font-normal leading-[1.6] ${faq.answer.includes("[PLACEHOLDER]") ? "text-[#FD761A] font-medium" : "text-[#FFFFFF]/70"}`}
+                                >
+                                    {faq.answer}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</section>
+
+<script>
+    function initFaqs() {
+        const faqs = document.querySelectorAll(".faq-item");
+
+        faqs.forEach((faq) => {
+            const button = faq.querySelector(".faq-button");
+            const title = faq.querySelector(".faq-title");
+            const icon = faq.querySelector(".faq-icon");
+            const content = faq.querySelector(".faq-content");
+
+            button?.addEventListener("click", () => {
+                const isExpanded =
+                    button.getAttribute("aria-expanded") === "true";
+
+                // Tumpulkan FAQ yang lain (Close siblings)
+                faqs.forEach((otherFaq) => {
+                    const otherBtn = otherFaq.querySelector(".faq-button");
+                    const otherTitle = otherFaq.querySelector(".faq-title");
+                    const otherIcon = otherFaq.querySelector(".faq-icon");
+                    const otherContent = otherFaq.querySelector(".faq-content");
+
+                    if (otherBtn)
+                        otherBtn.setAttribute("aria-expanded", "false");
+                    if (otherTitle) {
+                        otherTitle.classList.remove("text-[#FD761A]");
+                        otherTitle.classList.add("text-[#FFFFFF]");
+                    }
+                    if (otherIcon) {
+                        otherIcon.classList.remove("rotate-180");
+                        otherIcon.textContent = "+";
+                    }
+                    if (otherContent) {
+                        otherContent.classList.remove(
+                            "max-h-[300px]",
+                            "opacity-100",
+                            "pb-[24px]",
+                        );
+                        otherContent.classList.add("max-h-0", "opacity-0");
+                    }
+                });
+
+                // Buka yang di click jika sebelumnya tertutup
+                if (!isExpanded) {
+                    button.setAttribute("aria-expanded", "true");
+
+                    if (title) {
+                        title.classList.remove("text-[#FFFFFF]");
+                        title.classList.add("text-[#FD761A]");
+                    }
+                    if (icon) {
+                        icon.classList.add("rotate-180");
+                        icon.textContent = "—";
+                    }
+                    if (content) {
+                        content.classList.remove("max-h-0", "opacity-0");
+                        content.classList.add(
+                            "max-h-[300px]",
+                            "opacity-100",
+                            "pb-[24px]",
+                        );
+                    }
+                }
+            });
+        });
+    }
+
+    // Initialization for Astro view transitions if applicable
+    initFaqs();
+    document.addEventListener("astro:page-load", initFaqs);
+</script>

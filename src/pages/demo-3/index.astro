@@ -1,0 +1,66 @@
+---
+import Navbar from "../../components/demo-3/Navbar.astro";
+import Hero from "../../components/demo-3/Hero.astro";
+import PainPoints from "../../components/demo-3/PainPoints.astro";
+import Solutions from "../../components/demo-3/Solutions.astro";
+import Features from "../../components/demo-3/Features.astro";
+import SocialProof from "../../components/demo-3/SocialProof.astro";
+import Process from "../../components/demo-3/Process.astro";
+import Faq from "../../components/demo-3/Faq.astro";
+import Cta from "../../components/demo-3/Cta.astro";
+import Footer from "../../components/demo-3/Footer.astro";
+---
+
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Danza Karya Teknik - Fabrikasi Baja & Mekanikal</title>
+
+        <!-- Base Meta Tags -->
+        <meta
+            name="description"
+            content="Kontraktor spesialis fabrikasi struktur baja dan mekanikal untuk kebutuhan pabrik/industri. Presisi tinggi dengan report transparan."
+        />
+
+        <!-- Font Preconnects (Optimal Font Loading) -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+        <!-- Google Fonts: Inter, Archivo Narrow, JetBrains Mono -->
+        <link
+            href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <!-- Icon System (Material Symbols Outlined) -->
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block"
+        />
+    </head>
+    <body class="antialiased bg-[#F7F9FB] pt-[80px]">
+        <Navbar />
+
+        <main>
+            <Hero />
+            <PainPoints />
+            <Solutions />
+            <Features />
+            <SocialProof />
+            <Process />
+
+            {
+                /* 
+      FAQ component was converted to pure Astro with a vanilla script section.
+    */
+            }
+            <Faq />
+
+            <Cta />
+        </main>
+
+        <Footer />
+    </body>
+</html>

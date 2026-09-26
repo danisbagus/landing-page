@@ -1,0 +1,39 @@
+---
+// Cta.astro
+const whatsappNumber = "6281234567890";
+const whatsappText =
+    "Halo Danza Karya Teknik, saya ingin konsultasi kebutuhan fabrikasi baja/mekanikal untuk pabrik saya.";
+const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
+---
+
+<section class="w-full bg-[#9D4300] py-[80px]">
+    <div
+        class="mx-auto max-w-[1280px] px-[16px] lg:px-[48px] text-center flex flex-col items-center"
+    >
+        <h2
+            class="font-['Archivo_Narrow'] text-[32px] md:text-[48px] font-bold leading-[1.2] tracking-[-0.02em] text-[#FFFFFF] mb-[24px] max-w-3xl"
+        >
+            Punya Kebutuhan Fabrikasi Baja atau Mekanikal Pabrik?
+        </h2>
+
+        <p
+            class="font-['Inter'] text-[18px] font-normal leading-[1.6] text-[#FFFFFF]/80 mb-[48px] max-w-2xl"
+        >
+            Kirim spesifikasi Anda sekarang &mdash; dapatkan gambar kerja dan
+            estimasi yang jelas, bukan jawaban "tergantung kebutuhan".
+        </p>
+
+        <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-[#0E1C2F] text-[#FFFFFF] font-['JetBrains_Mono'] text-[12px] font-medium leading-[1] tracking-[0.1em] uppercase px-[40px] py-[20px] inline-flex items-center gap-[12px] hover:-translate-y-[2px] transition-all hover:shadow-[0_4px_0_#5C2400] active:translate-y-0 active:shadow-none"
+        >
+            <span
+                class="material-symbols-outlined text-[24px]"
+                aria-hidden="true">chat</span
+            >
+            CHAT VIA WHATSAPP
+        </a>
+    </div>
+</section>

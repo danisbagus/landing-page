@@ -1,0 +1,67 @@
+---
+// Navbar.astro
+---
+
+<header
+    class="fixed top-0 w-full z-50 bg-[#0E1C2F] shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b-2 border-[#FD761A]"
+>
+    <div
+        class="h-20 max-w-[1280px] mx-auto px-[16px] lg:px-[48px] flex items-center justify-between"
+    >
+        <div class="flex items-center gap-2">
+            <div
+                class="w-10 h-10 bg-[#FFFFFF]/10 flex items-center justify-center rounded-none"
+            >
+                <span class="material-symbols-outlined text-[#FFFFFF]"
+                    >engineering</span
+                >
+            </div>
+            <span
+                class="font-['Archivo_Narrow'] font-bold text-[24px] tracking-tighter text-[#FFFFFF] uppercase"
+            >
+                Danza Karya
+            </span>
+        </div>
+
+        <nav class="hidden lg:flex items-center gap-8">
+            <a
+                href="#"
+                class="font-['JetBrains_Mono'] font-medium text-[12px] uppercase text-[#FD761A] transition-colors"
+                >HOME</a
+            >
+            <a
+                href="#"
+                class="font-['JetBrains_Mono'] font-medium text-[12px] uppercase text-[#FFFFFF]/70 hover:text-[#FFFFFF] transition-colors"
+                >CAPABILITIES</a
+            >
+            <a
+                href="#"
+                class="font-['JetBrains_Mono'] font-medium text-[12px] uppercase text-[#FFFFFF]/70 hover:text-[#FFFFFF] transition-colors"
+                >PROCESS</a
+            >
+            <a
+                href="#"
+                class="font-['JetBrains_Mono'] font-medium text-[12px] uppercase text-[#FFFFFF]/70 hover:text-[#FFFFFF] transition-colors"
+                >FAQ</a
+            >
+        </nav>
+
+        <div class="flex items-center gap-6">
+            <a
+                href="#"
+                class="hidden sm:flex bg-[#FD761A] text-[#5C2400] px-6 py-3 font-['JetBrains_Mono'] text-[12px] font-bold uppercase hover:brightness-110 transition-all border-b-4 border-[#5C2400]/20"
+            >
+                CONSULT NOW
+            </a>
+            {/* Mobile Menu Icon */}
+            <div
+                class="lg:hidden w-8 h-8 flex items-center justify-center cursor-pointer"
+            >
+                <span
+                    class="material-symbols-outlined text-[#FFFFFF] text-[28px]"
+                    >menu</span
+                >
+            </div>
+        </div>
+    </div>
+</header>

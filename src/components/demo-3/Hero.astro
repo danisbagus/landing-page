@@ -1,0 +1,96 @@
+---
+// Hero.astro
+const whatsappNumber = "6281234567890";
+const whatsappText =
+    "Halo Danza Karya Teknik, saya ingin konsultasi kebutuhan fabrikasi baja/mekanikal untuk pabrik saya.";
+const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
+---
+
+<section class="relative w-full overflow-hidden bg-[#FFFFFF]">
+    <div class="absolute inset-0 z-0">
+        <div
+            class="w-full h-full bg-cover bg-center opacity-40 mix-blend-luminosity"
+            style="background-image: url('/images/demo-3/hero-bg.png')"
+            role="img"
+            aria-label="Fasilitas fabrikasi baja modern dengan derek jembatan dan pekerjaan pengelasan berpresisi tinggi"
+        >
+        </div>
+        <div
+            class="absolute inset-0 bg-gradient-to-r from-[#FFFFFF] via-[#FFFFFF]/90 to-transparent"
+        >
+        </div>
+    </div>
+
+    <div
+        class="relative z-10 mx-auto max-w-[1280px] px-[16px] lg:px-[48px] pt-[96px] pb-[128px] lg:pt-[128px] lg:pb-[192px] grid grid-cols-1 lg:grid-cols-12 gap-[24px]"
+    >
+        <div class="lg:col-span-8 flex flex-col items-start">
+            <div
+                class="inline-flex items-center gap-[8px] mb-[24px] px-[12px] py-[4px] bg-[#ECEEF0] border border-[#C5C6CD]"
+            >
+                <span class="w-[8px] h-[8px] bg-[#9D4300]" aria-hidden="true"
+                ></span>
+                <span
+                    class="font-['JetBrains_Mono'] text-[12px] font-medium leading-none tracking-[0.1em] uppercase text-[#44474C]"
+                >
+                    INDUSTRIAL CONTRACTORS
+                </span>
+            </div>
+
+            <h1
+                class="font-['Archivo_Narrow'] text-[32px] md:text-[48px] font-bold leading-[1.2] md:leading-[1.1] tracking-[-0.02em] text-[#0E1C2F] mb-[24px] max-w-4xl"
+            >
+                Fabrikasi Baja & Mekanikal Pabrik Presisi Sesuai Gambar Kerja
+            </h1>
+
+            <p
+                class="font-['Inter'] text-[18px] font-normal leading-[1.6] text-[#44474C] mb-[40px] max-w-2xl border-l-[2px] border-[#9D4300] pl-[24px]"
+            >
+                Danza Karya Teknik menangani fabrikasi struktur, tangki, dan
+                mekanikal pabrik dengan approval desain di awal serta laporan
+                progress transparan tiap tahap — tanpa kejutan di akhir proyek.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-[16px]">
+                <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="bg-[#9D4300] text-[#FFFFFF] font-['JetBrains_Mono'] text-[12px] font-medium leading-[1] tracking-[0.1em] uppercase px-[32px] py-[16px] flex items-center gap-[12px] hover:-translate-y-[2px] hover:shadow-[0_4px_0_#5C2400] transition-all active:translate-y-0 active:shadow-none"
+                >
+                    <span
+                        class="material-symbols-outlined text-[20px]"
+                        aria-hidden="true">chat</span
+                    >
+                    CHAT VIA WHATSAPP
+                </a>
+            </div>
+        </div>
+
+        <div
+            class="hidden lg:flex lg:col-span-4 flex-col justify-end items-end pb-[24px]"
+        >
+            <div
+                class="bg-[#FFFFFF]/80 border border-[#C5C6CD] p-[24px] shadow-sm w-64 backdrop-blur-sm"
+            >
+                <div
+                    class="font-['JetBrains_Mono'] text-[12px] font-medium leading-none tracking-[0.1em] text-[#44474C] mb-[12px] uppercase"
+                >
+                    STEEL TOLERANCE
+                </div>
+                <div
+                    class="font-['Archivo_Narrow'] text-[24px] font-semibold leading-[1.3] text-[#0E1C2F] flex items-baseline gap-[4px]"
+                >
+                    ±0.5 <span
+                        class="font-['JetBrains_Mono'] text-[12px] font-medium leading-none text-[#44474C]"
+                        >MM</span
+                    >
+                </div>
+                <div class="h-[4px] w-full bg-[#ECEEF0] mt-[12px]">
+                    <div class="h-full bg-[#9D4300] w-[95%]" aria-hidden="true">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

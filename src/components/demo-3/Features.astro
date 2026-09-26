@@ -1,0 +1,76 @@
+---
+// Features.astro
+const featuresList = [
+    {
+        num: "01",
+        title: "Approval Desain Sebelum Produksi",
+        desc: "Gambar kerja disepakati dulu sebelum material dipotong. Anda tahu persis apa yang akan dikerjakan — tidak ada revisi mendadak setelah barang terlanjur jadi.",
+    },
+    {
+        num: "02",
+        title: "Laporan Progress Tiap Tahap",
+        desc: "Anda dapat update pekerjaan secara berkala, bukan cuma foto hasil akhir. Kalau ada kendala di lapangan, Anda tahu lebih awal — bukan saat sudah terlambat dikoreksi.",
+    },
+    {
+        num: "03",
+        title: "Fleksibel Workshop atau On-Site",
+        desc: "Pekerjaan bisa dilakukan di workshop kami atau langsung di lokasi pabrik Anda, disesuaikan dengan kondisi — karena tidak semua pabrik bisa menghentikan produksi hanya untuk proses instalasi.",
+    },
+    {
+        num: "04",
+        title: "Estimasi Berdasarkan Spesifikasi, Bukan Tebakan",
+        desc: 'Kirim kebutuhan Anda, kami hitung estimasi berdasarkan gambar kerja dan spesifikasi teknis — bukan jawaban umum seperti "tergantung kebutuhan" tanpa kejelasan.',
+    },
+    {
+        num: "05",
+        title: "Satu Kontraktor untuk Struktur dan Mekanikal",
+        desc: "Tidak perlu koordinasi dengan vendor terpisah untuk struktur baja dan sistem mekanikal — Danza Karya Teknik menangani keduanya dalam satu alur kerja yang terintegrasi.",
+    },
+];
+---
+
+<section class="w-full bg-[#F7F9FB] py-[96px]">
+    <div
+        class="mx-auto max-w-[1280px] px-[16px] lg:px-[48px] grid grid-cols-1 lg:grid-cols-12 gap-[48px] lg:gap-[64px]"
+    >
+        <div class="lg:col-span-4 flex flex-col">
+            <div class="sticky top-[120px]">
+                <span
+                    class="font-['JetBrains_Mono'] text-[12px] font-medium leading-[1] tracking-[0.1em] text-[#44474C] mb-[16px] uppercase inline-block"
+                >
+                    Keunggulan
+                </span>
+                <h2
+                    class="font-['Archivo_Narrow'] text-[32px] md:text-[40px] font-bold leading-[1.2] tracking-[-0.02em] text-[#0E1C2F] mb-[24px]"
+                >
+                    Standar Operasional Teknik Kami
+                </h2>
+                <div class="w-[48px] h-[4px] bg-[#9D4300]" aria-hidden="true">
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-8 flex flex-col border-t-2 border-[#0E1C2F]">
+            {
+                featuresList.map((feature) => (
+                    <div class="group flex flex-col md:flex-row items-start border-b border-[#C5C6CD] py-[32px] transition-colors hover:bg-[#ECEEF0]">
+                        <div
+                            class="font-['JetBrains_Mono'] text-[24px] font-medium leading-[1] text-[#9D4300] w-full md:w-[80px] mb-[16px] md:mb-0 md:pt-[2px] opacity-70 group-hover:opacity-100 transition-opacity"
+                            aria-hidden="true"
+                        >
+                            {feature.num}
+                        </div>
+                        <div class="flex-grow md:pl-[24px]">
+                            <h3 class="font-['Archivo_Narrow'] text-[20px] font-semibold leading-[1.3] text-[#0E1C2F] mb-[12px]">
+                                {feature.title}
+                            </h3>
+                            <p class="font-['Inter'] text-[16px] font-normal leading-[1.6] text-[#44474C]">
+                                {feature.desc}
+                            </p>
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</section>
